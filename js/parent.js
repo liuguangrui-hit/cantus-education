@@ -15,7 +15,7 @@ export function Today() {
   const head = now && p.over ? (E ? 'She worked through it on her own today' : '去分母这一步 她今天自己走通了') : x.head;
   return html`<${Top} title=${E ? 'Lin Zhixia' : '林知夏'}><${Seg} items=${[['zh', '中文'], ['en', 'English']]} on=${en} pick=${setEn} label="语言" /><//>
   <div class="pg fam"><${Seg} full items=${DAYS.map((q, i) => [i, q.d])} on=${d} pick=${setD} label="哪一天" />
-    <div class="fam2"><article class="let" key=${d + en}><h1>${head}</h1><div class="pic"><${Sky} m=${m} names=${E ? [] : lit} today=${lit} /><p>${E ? `${litCount(m)} stars lit` : `已经点亮 ${litCount(m)} 颗`}</p></div>
+    <div class="fam2"><article class="let" key=${d + en}><h1>${head}</h1><div class="pic"><${Sky} foot=${30} m=${m} names=${E ? [] : lit} today=${lit} /><p>${E ? `${litCount(m)} stars lit` : `已经点亮 ${litCount(m)} 颗`}</p></div>
         <h3>${E ? 'In class' : '课上'}</h3><p>${x.cls}</p><h3>${E ? 'Practice' : '练习'}</h3><p>${E ? (done[0] === 0 ? 'Not started yet. She usually does it after dinner.' : done[0] < done[1] ? `${done[0]} of ${done[1]} done so far.` : `All ${done[1]} finished, about ${x.focus} minutes of real focus.`) : done[0] === 0 ? '还没开始，她一般在晚饭后做。' : done[0] < done[1] ? `做了 ${done[0]} 道，${now ? '还剩' : '留下'} ${done[1] - done[0]} 道${now ? '。' : '，老师说可以不补。'}` : `${done[1]} 道都做完了，专心的时间大约 ${x.focus} 分钟。`}</p>${now && s.told && !E ? html`<p>她还录了一段讲解，把为什么也讲出来了。</p>` : ''}
         <h3>${E ? 'From Ms Chen' : '陈老师说'}</h3><p>${x.told}</p>${now && s.absent ? html`<h3>${E ? 'Leave' : '请假'}</h3><p>${E ? 'Received by the school.' : `${s.absent}的假已经批了，错过的内容会补成 10 分钟的版本。`}</p>` : ''}</article>
       <div class="fam-r"><section><${Head} h=${E ? 'Tonight' : '今晚聊一聊'} />${x.talk.map((t) => html`<p class="tk">${t}</p>`)}<p class="mut cap">${x.tip}</p></section>

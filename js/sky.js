@@ -22,8 +22,8 @@ function halo(color) {
 function fit(cv) { const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; }
 
 function paint(cv, S, t) {
-  const [g, w, h] = fit(cv); if (!w || !h) return; const C = colors(), { m, mis = {}, sel, path, mini, only, names, today = [] } = S.p, small = w < 520, top = S.p.pad && small ? 58 : 0; // room for the name written over the sky
-  const a = mini ? 0 : Math.sin(t * .00011) * .32, ca = Math.cos(a), sa = Math.sin(a), sx = w * (mini ? .43 : small ? .42 : .4), sy = (h - top) * (mini ? .41 : .4), ox = w / 2 - sx * .1, oy = top + (h - top) / 2 + (mini ? 0 : -h * .01);
+  const [g, w, h] = fit(cv); if (!w || !h) return; const C = colors(), { m, mis = {}, sel, path, mini, only, names, today = [] } = S.p, small = w < 520, top = S.p.pad && small ? 58 : 0, foot = S.p.foot || 0; // room for words written over the sky
+  const a = mini ? 0 : Math.sin(t * .00011) * .32, ca = Math.cos(a), sa = Math.sin(a), sx = w * (mini ? .43 : small ? .42 : .4), sy = (h - top - foot) * (mini ? .41 : .4), ox = w / 2 - sx * .1, oy = top + (h - top - foot) / 2 + (mini ? 0 : -h * .01);
   const at = (x, y, z) => { const X = x * ca + z * sa * .55, Q = -x * sa + z * ca, f = 1 / (1 - Q * .13); return [ox + X * sx * f, oy + y * sy * f + (mini ? 0 : Math.sin(t * .0005 + x * 3) * 1.6), f]; };
   const hot = new Set(Object.keys(mis).filter((x) => mis[x] > .3).map((x) => MIS[x].k)), on = path?.length ? new Set(path) : only?.length ? new Set(only) : null, P = {};
   for (const k of K) P[k.id] = at(k.x, k.y, Z[k.id]);
