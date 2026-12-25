@@ -179,6 +179,17 @@ export const DAYS = [
   { d: '周三', head: '卡在同一个地方三次 她自己发现了', lit: ['c7'], done: [5, 7], mood: '有点急', focus: 18, home: 61, cls: '分式方程第一课。去分母时有一项忘了乘，下课前自己找出来了。', told: '能自己找到错在哪，比做对更难得。', talk: ['你是怎么发现漏了一项的', '下次怎么提醒自己'], tip: '今晚不用加题 睡前聊两句就好' },
   { d: '今天', head: '去分母这一步 今天在往前走', lit: ['d3'], done: [0, 7], mood: '平稳', focus: 22, home: 44, cls: '错例辨析时她第一个说出了漏乘的那一项。', told: '今天先把这一步走稳，不着急做难题。', talk: ['今天那道错例 你是怎么看出来的', '如果让你出一道容易错的题 你会怎么出'], tip: '她今天讲得多 可以让她再讲给你听' },
 ];
+// one school day as the family sees it: how much she joined in, period by period, then the evening; [slot, 中文, English] are the moments worth opening
+export const DAYLINE = [
+  { sub: '数数地美物体劳班', up: [.5, .72, .34, .5, .3, .62, .44, .3], pick: 1, at: [[1, '举手讲了最小公倍数怎么找', 'Explained how to find a lowest common multiple'], [5, '跑完了 800 米', 'Finished the 800 metre run']] },
+  { sub: '数体英史英语信自', up: [.92, .6, .46, .4, .5, .58, .66, .42], pick: 0, at: [[0, '把做法讲给小组 两个人跟着改对了', 'Taught her group, and two classmates fixed their work'], [6, '做完了自己的第一个小动画', 'Finished her first small animation']] },
+  { sub: '英数英政语音物自', up: [.4, .8, .42, .36, .56, .7, .38, .5], pick: 1, at: [[1, '漏乘了一项 下课前自己找了出来', 'Missed a term, then found it herself'], [5, '合唱排练 站在第一排', 'Choir practice, front row']] },
+  { sub: '地数英语生语自自', up: [.42, .96, .5, .56, .44, .74, .5, .46], pick: 1, at: [[1, '第一个说出漏乘的是哪一项', 'First to say which term was missed'], [5, '读了自己写的一段话', 'Read out a paragraph she wrote']] },
+];
+export const SUBJ = { 语: ['语文', 'Chi'], 数: ['数学', 'Math'], 英: ['英语', 'Eng'], 物: ['物理', 'Phy'], 地: ['地理', 'Geo'], 生: ['生物', 'Bio'], 史: ['历史', 'Hist'], 政: ['道法', 'Civ'], 体: ['体育', 'PE'], 音: ['音乐', 'Mus'], 美: ['美术', 'Art'], 信: ['信息', 'IT'], 劳: ['劳动', 'DT'], 班: ['班会', 'Form'], 自: ['自习', 'Self'] };
+// this week's climb, a step a day, then what comes after
+export const CLIMB = [['c4', '找公分母', 'Find LCD'], ['c5', '通分', 'Rewrite'], ['c7', '分式加减', 'Add'], ['d3', '去分母', 'Clear'], ['d4', '解方程', 'Solve'], ['d6', '应用题', 'Apply']];
+export const FIELDS = [['a', '运算与方程'], ['b', '整式'], ['c', '分式'], ['d', '列式与应用'], ['g', '几何']];
 // the week each point lit up for Lin, so the sky can be played back
 export const LIT_AT = { a1: 8, a2: 8, a3: 8, a4: 8, a6: 8, b1: 8, b2: 8, b3: 8, g1: 8, d2: 8, a5: 8, g2: 9, b4: 10, b5: 11, g3: 12, b6: 12, c1: 13, g4: 14, c2: 14, c3: 15, c6: 16, c4: 17, c5: 17 };
 export const GROW = [[8, 11], [9, 12], [10, 13], [11, 14], [12, 16], [13, 17], [14, 19], [15, 20], [16, 21], [17, 23]];
