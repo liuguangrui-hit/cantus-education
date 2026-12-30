@@ -1,13 +1,13 @@
 // 路由，外框和事件。整页按状态重画，输入框的内容，焦点和滚动位置在重画时保留
 import { S, D, U, A, V, M, save, reset, act, go, onDraw, paint, grow, toast, esc, I, on, to, av, deco } from './core.js';
-import './parent.js'; import './life.js'; import './student.js'; import { tbadge } from './teacher.js'; import { obadge } from './office.js';
+import './parent.js'; import './life.js'; import './front.js'; import './student.js'; import { tbadge } from './teacher.js'; import { obadge } from './office.js';
 const R = [['p', '家长端', '生活 学习 成长 沟通', 'heart'], ['t', '教师端', '批阅 学情 周信 关怀', 'book'], ['s', '学生端', '练习 作业 心情', 'star'], ['o', '教学管理端', '排课 值班 膳食 考核', 'cal']], short = { p: '家长', t: '教师', s: '学生', o: '管理' };
 const NAV = {
   t: [['home', '工作台', 'home'], ['book', '作业批阅', 'mark'], ['star', '学情分析', 'learn'], ['mail', '每周信件', 'letter'], ['heart', '学生关怀', 'care'], ['chart', '考试成绩', 'exam'], ['me', '学生评价', 'eval'], ['leave', '工作汇报', 'report'], ['chat', '家校沟通', 'talk']],
   o: [['home', '学校概况', 'home'], ['cal', '课表排课', 'table'], ['clock', '代课安排', 'sub'], ['door', '值班台', 'duty'], ['meal', '膳食管理', 'meal'], ['flag', '家长反馈', 'ticket'], ['bell', '通知公告', 'notice'], ['chart', '教师考核', 'review'], ['me', '学生评价', 'student'], ['leave', '问卷调查', 'survey'], ['star', '体验日', 'visit'], ['chart', '运行看板', 'board'], ['book', '基础信息', 'base']],
-  p: [['home', '首页', 'home'], ['mail', '轻简卡与周信', 'card'], ['bell', '通知公告', 'notice'], ['shirt', '课表与着装', 'table'], ['meal', '膳食与忌口', 'meal'], ['bed', '宿舍与作息', 'dorm'], ['clock', '出行与考勤', 'attend'], ['door', '请假与接送', 'leave'], ['book', '作业与成绩', 'hw'], ['ask', '学情与提问', 'learn'], ['heart', '身心关怀', 'care'], ['me', '成长与报告', 'grow'], ['chat', '消息与反馈', 'msg'], ['star', '体验日', 'visit']],
+  p: [['home', '首页', 'home'], ['sun', '校园生活', 'life'], ['trend', '学业进步', 'learn'], ['heart', '身心与沟通', 'care'], ['mail', '轻简卡与周信', 'card'], ['bell', '通知公告', 'notice'], ['shirt', '课表与着装', 'table'], ['meal', '膳食与忌口', 'meal'], ['bed', '宿舍与作息', 'dorm'], ['clock', '出行与考勤', 'attend'], ['door', '请假与接送', 'leave'], ['book', '作业与成绩', 'hw'], ['ask', '学情提问', 'ask'], ['me', '成长与报告', 'grow'], ['chat', '消息与反馈', 'msg'], ['star', '体验日', 'visit']],
   s: [['home', '首页', 'home'], ['book', '作业', 'hw'], ['star', '练习', 'practice/main'], ['ok', '同类题', 'practice/extra'], ['clip', '提交作业', 'submit/2'], ['heart', '本周心情', 'mood'], ['bed', '归寝打卡', 'check'], ['leave', '问卷', 'survey'], ['cal', '课表', 'table'], ['star', '我的学习', 'map'], ['me', '我的', 'me']] };
-const SAME = { letter: 'card', score: 'hw', ask: 'learn', report: 'grow', fb: 'msg', chat: 'msg', chat2: 'msg' };
+const SAME = { letter: 'card', score: 'hw', map: 'learn', advice: 'care', book: 'care', todo: 'home', report: 'grow', fb: 'msg', chat: 'msg', chat2: 'msg' };
 const app = document.getElementById('app'), path = () => location.hash.replace(/^#\/?/, '') || '', parts = () => decodeURIComponent(path()).split('/');
 let last = null; const pos = {}, trail = [];
 const screen = (r, p, a) => (V[`${r}/${p}`] || V[`${r}/home`])(a);
